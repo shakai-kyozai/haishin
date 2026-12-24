@@ -1,0 +1,31 @@
+{
+  "_説明": "配信するゲームの表。name＝配信用のフォルダ、repo＝開発用リポジトリ、include＝入れるファイル（フォルダは中身全部）、exclude＝入れないファイル、replace＝入れるときに書きかえる文字、rev＝配信用の番号を書くファイル（書かなければ VERSION）",
+  "games": [
+    {
+      "name": "1914",
+      "repo": "shakai-kyozai/1914",
+      "include": ["index.html", "boot.js", "game.js", "page.js", "*_glb.js", "ground_tw.js", "art/", "media/", "music/"]
+    },
+    {
+      "name": "gunyu",
+      "repo": "shakai-kyozai/gunyu",
+      "include": ["index.html", "boot.js", "data.js", "style.css", "js/", "img/", "bgm/", "snd/"]
+    },
+    {
+      "name": "trail-runner",
+      "repo": "shakai-kyozai/trail-runner",
+      "include": ["game.js", "assets/", "bg/"]
+    },
+    {
+      "name": "battleship",
+      "repo": "shakai-kyozai/battleship-commander",
+      "rev": "REV",
+      "include": ["index.html", "VERSION", "files.json", "files3d.json", "sw.js", "manifest.webmanifest", "pwa/", "src/", "lib/", "data/"],
+      "exclude": ["src/page.html", "src/crew3d.js", "data/CREW3D*.js", "data/FRAMEDMG.js", "data/HITV.js", "data/WCOL.js"],
+      "replace": {
+        "src/pwa.js": [["github.io/battleship-commander/", "github.io/haishin/battleship/"]],
+        "sw.js": [["'bsc-v-'", "'bsc-h-'"]]
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+# 開発用リポジトリの VERSION を見て、新しくなったゲームの完成ファイルをここに入れる
+name: 配信用に反映する
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+    inputs:
+      game:
+        description: ゲーム名（空なら全部）
+        required: false
+        default: ''
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: publish
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: git fetch -q --depth 1 origin '+refs/heads/dist/*:refs/remotes/origin/dist/*' || true
+      - run: npm install --no-save --no-package-lock --prefix "$RUNNER_TEMP/es" esbuild@0.28.2
+      - id: pub
+        env:
+          DEV_READ_TOKEN: ${{ secrets.DEV_READ_TOKEN }}
+          ESBUILD_DIR: ${{ runner.temp }}/es
+          GAME: ${{ inputs.game }}
+        run: node .github/haishin/publish.mjs ${GAME:+"$GAME"}
+      # この仕組みで入れたコミットでは GitHub Pages が自動で作りなおされないので、たのむ
+      - if: always() && steps.pub.outputs.done != '0' && steps.pub.outputs.done != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
