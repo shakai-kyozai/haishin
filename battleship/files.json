@@ -175,6 +175,7 @@
  "src/mgfx.js",
  "src/seafoe.js",
  "src/seachart.js",
+ "src/seanet.js",
  "src/mshint.js",
  "data/HUBART.js",
  "src/hub.js",
