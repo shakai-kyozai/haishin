@@ -23,7 +23,6 @@
       "include": ["index.html", "VERSION", "files.json", "files3d.json", "sw.js", "manifest.webmanifest", "pwa/", "src/", "lib/", "data/"],
       "exclude": ["src/page.html", "src/crew3d.js", "data/CREW3D*.js", "data/FRAMEDMG.js", "data/HITV.js", "data/WCOL.js"],
       "replace": {
-        "src/pwa.js": [["github.io/battleship-commander/", "github.io/haishin/battleship/"]],
         "sw.js": [["'bsc-v-'", "'bsc-h-'"]]
       }
     }
