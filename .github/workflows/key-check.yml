@@ -1,0 +1,28 @@
+# 読み取り用の鍵（DEV_READ_TOKEN）が使えるか、期限はいつか、読むだけの権限かを調べる（手動で動かす。鍵の中身は出さない）
+name: 読み取り用の鍵を確かめる
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          T: ${{ secrets.DEV_READ_TOKEN }}
+        run: |
+          [ -n "$T" ] || { echo "::error::DEV_READ_TOKEN が入っていません"; exit 1; }
+          api() { curl -sS -o /dev/null -D h.txt -w '%{http_code}' -H "Authorization: Bearer $T" -H 'Accept: application/vnd.github+json' "$@"; }
+          bad=0
+          echo "鍵で入れるか：$(api https://api.github.com/user)"
+          grep -i '^github-authentication-token-expiration' h.txt || echo '期限の表示なし'
+          for r in $(jq -r '.games[].repo' .github/haishin/games.json) shakai-kyozai/TrailDriver; do
+            # collaborators は、鍵の対象に入っているリポジトリだけ 200 になる（公開でも、対象の外なら 403）
+            a=$(api "https://api.github.com/repos/$r/collaborators"); c=$(api "https://api.github.com/repos/$r/contents/README.md")
+            # ありえない番号で枝を作ろうとする。書きこみの権限がなければ 403、あれば 422（どちらでも何も作られない）
+            w=$(api -X POST "https://api.github.com/repos/$r/git/refs" -d '{"ref":"refs/heads/key-check","sha":"0000000000000000000000000000000000000000"}')
+            echo "$r：対象=$a 読む=$c 書く=$w"
+            [ "$a" = 200 ] && [ "$c" = 200 ] && [ "$w" = 403 ] || bad=1
+          done
+          exit $bad
