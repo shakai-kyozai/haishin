@@ -1,5 +1,5 @@
 {
-  "_説明": "配信するゲームの表。name＝配信用のフォルダ、repo＝開発用リポジトリ、include＝入れるファイル（フォルダは中身全部）、exclude＝入れないファイル、replace＝入れるときに書きかえる文字、rev＝配信用の番号を書くファイル（書かなければ VERSION）",
+  "_説明": "配信するゲームの表。name＝配信用のフォルダ、repo＝開発用リポジトリ、include＝入れるファイル（フォルダは中身全部）、optional＝あれば入れるファイル（なくても止まらない）、exclude＝入れないファイル、replace＝入れるときに書きかえる文字、rev＝配信用の番号を書くファイル（書かなければ VERSION）",
   "games": [
     {
       "name": "1914",
@@ -21,6 +21,7 @@
       "repo": "shakai-kyozai/battleship-commander",
       "rev": "REV",
       "include": ["index.html", "VERSION", "files.json", "files3d.json", "sw.js", "manifest.webmanifest", "pwa/", "src/", "lib/", "data/"],
+      "optional": ["sea/"],
       "exclude": ["src/page.html", "src/crew3d.js", "data/CREW3D*.js", "data/FRAMEDMG.js", "data/HITV.js", "data/WCOL.js"],
       "replace": {
         "sw.js": [["'bsc-v-'", "'bsc-h-'"]]

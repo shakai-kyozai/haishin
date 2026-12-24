@@ -63,6 +63,7 @@ function publish(g, tmp) {
   const inc = g.include.map(p => [p, glob(p)]), exc = (g.exclude || []).map(glob);
   const all = run(src, 'git', ['-c', 'core.quotepath=off', 'ls-files']).split('\n');
   for (const [p, t] of inc) if (!all.some(t)) throw new Error(`${g.name}：${p} が開発用リポジトリにありません`);
+  for (const p of g.optional || []) inc.push([p, glob(p)]); // まだなくても止まらない
   const files = all.filter(f => inc.some(([, t]) => t(f)) && !exc.some(t => t(f)));
   const out = path.join(ROOT, g.name), rev = g.rev || 'VERSION';
   fs.rmSync(out, { recursive: true, force: true });
