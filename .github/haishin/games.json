@@ -26,6 +26,11 @@
       "replace": {
         "sw.js": [["'bsc-v-'", "'bsc-h-'"]]
       }
+    },
+    {
+      "name": "traildriver",
+      "repo": "shakai-kyozai/TrailDriver",
+      "include": ["index.html", "data/", "src/", "lib/"]
     }
   ]
 }
