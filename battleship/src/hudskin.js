@@ -43,7 +43,7 @@ body.con[data-role=gun] #toasts{bottom:auto!important;top:62px;left:16px;transfo
 /* 働きの札（workfx.js）：知らせとかさならない、画面のあいた所へ。操艦＝近くの海の右上、戦闘＝地図の左下（--gtB は mapbattle.js の mbLay）、整備＝空の右上 */
 body.con[data-role=helm]:not(.pcw) #wkfBox{left:auto;right:18px;top:calc(44px + var(--stH,0px));transform:none;align-items:flex-end}body.con[data-role=mech]:not(.pcw) #wkfBox{left:auto;right:16px;top:calc(14px + var(--stH,0px));transform:none;align-items:flex-end}
 body.con[data-role=gun]:not(.pcw):not([data-sight="1"]) #wkfBox{left:16px;top:auto;bottom:calc(144px + var(--gtB,0px));transform:none;align-items:flex-start}
-body.btl.pcw:not(.epin) #toasts{top:8px!important;bottom:auto!important;left:10px!important;right:auto!important;width:auto;transform:none;align-items:flex-start;flex-direction:column!important}body.btl.pcw[data-role=eng]:not(.epin) #toasts{top:96px!important}body.con.band #toasts{margin-top:72px}body.btl.pcw.band #wkfBox{top:84px}
+body.btl.pcw:not(.epin) #toasts{top:8px!important;bottom:auto!important;left:10px!important;right:auto!important;width:auto;transform:none;align-items:flex-start;flex-direction:column!important}body.btl.pcw[data-role=eng]:not(.epin) #toasts{top:96px!important}body.con.band #toasts{margin-top:72px}body.btl.snk #toasts{margin-top:74px}body.btl.pcw.band #wkfBox{top:84px}
 body.btl.pcw:not(.epin) .toast{max-width:340px;font-size:15px;padding:5px 13px 5px 11px}body.btl.pcw:not(.epin) .toast small{font-size:13px}
 /* 右下：あなた（体力・持ち物）と艦内電話 */
 body.btl #rcol,body.con #rcol,body.hud2 #rcol{background:#13241f!important;border:2px solid #c99a3c;border-right:none;border-bottom:none;border-radius:10px 0 0 0;overflow:hidden;backdrop-filter:none;-webkit-backdrop-filter:none}
