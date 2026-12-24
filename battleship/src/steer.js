@@ -1,0 +1,1 @@
+{const r=roomArtParts;roomArtParts=function(t,e,o,s){return t==="steer"?[["pump",0,0,e,o]]:r.apply(this,arguments)}}DEVLAY.steer=[["steer_motor",70]],DEVALIAS.steer_motor="pump_main",DEVFL.steer="pump",typeof DEVTOOL<"u"&&(DEVTOOL.steer_motor="wrench");

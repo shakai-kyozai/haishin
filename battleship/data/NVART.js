@@ -1,0 +1,1 @@
+const NVART={meta:{nvw_rf:{w:82,h:96,ax:38.5},nvs_pa:{w:52,h:81,ax:23.3},nvl_blower:{w:59,h:61,ax:28.3},nvh_feed:{w:67,h:46,ax:32.3},nvv_weld:{w:69,h:44,ax:32.8},nvv_lathe:{w:69,h:48,ax:32.8},nva_radio:{w:42,h:82,ax:18.6}},floor:{nv_wald:.93}};

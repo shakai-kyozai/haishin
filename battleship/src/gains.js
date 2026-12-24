@@ -1,0 +1,67 @@
+(function(){const x=n=>document.getElementById(n),h=n=>String(n).replace(/[&<>"]/g,e=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[e]),m=n=>Math.round(n||0).toLocaleString(),H={helm:"操艦",eng:"機関",gun:"戦闘",mech:"整備",radar:"レーダー",med:"医務室"},$=()=>DATA.skill&&DATA.skill.roles||["helm","eng","gun","mech"],q=n=>typeof PCCOL<"u"&&PCCOL[n]||"#9fe0b0",g={fame:"#ffd27a",sx:"#8cc8ff",fx:"#7fe0cf",rx:"#9fe0b0",adm:"#d0b3ff"},v=(n,e,t)=>`<span class="gnI${t?" "+t:""}" style="--c:${e}">${typeof skIcon=="function"?skIcon(n,"gnSv"):""}</span>`,b=n=>typeof skIcon=="function"?skIcon(n,"gnSv"):"";function w(){const n=typeof yardGet=="function"?yardGet():fameLoad(),e=typeof yardNv=="function"?yardNv():typeof navyKey=="function"?navyKey():"",t=typeof treeOf=="function"?treeOf(e):{nodes:[],edges:[]},s=p=>typeof yardOwn=="function"?yardOwn(p):!!(n.ships&&n.ships[p]);let l=typeof DSG<"u"&&DSG&&DSG.cls;(!l||!s(l))&&(l=t.nodes.map(p=>p[0]).filter(s).pop()||l);const r=t.nodes.map(p=>p[0]).filter(p=>!s(p)&&typeof yardResInfo=="function"&&yardResInfo(p).ok),o=typeof skLoad=="function"?skLoad():null,c={},i={},d=+n.fxp||0;for(const p of $())c[p]=0,i[p]=!!(o&&DATA.skill.tree[p].some(u=>skCan(o,u)&&d>=skCost(u,skLv(o,u.k)+1)));let a=!1;if(typeof modCost=="function"&&DES.yard&&DES.yard.mod)for(const p of t.nodes.map(u=>u[0]).filter(s)){const u=n.ships[p]&&n.ships[p].mod||{};for(const k of DES.yard.mod.items){if(!k.max||k.k==="disp")continue;const L=modCost(p,k.k,u[k.k]||0,e);if(L!==null&&L<=n.pts){a=!0;break}}if(a)break}const f=(DATA.fame.ups||[]).some(p=>{const u=upCost(p,(n.lv||{})[p.k]||0);return u!==null&&u<=n.pts}),O=typeof admRank=="function"?admRank():null;return{f:n,nv:e,cls:l,xp:d,res:r,rp:c,rOk:i,modOk:a,baseOk:f,a:O,nvN:typeof navyOf=="function"&&navyOf(e)?navyOf(e).short||navyOf(e).n:""}}window.gnNow=w;function M(n){if(typeof treeOf!="function"||!n)return[];const e=yardNv();return treeOf(e).edges.filter(t=>t[0]===n&&!yardOwn(t[1])).map(t=>{const s=yardResInfo(t[1]);return{k:t[1],n:clsName(t[1]),cost:s.cost,have:s.have,ok:s.ok}})}const R=(n,e,t)=>`<span class="gnB"><i style="width:${Math.max(0,Math.min(100,e?n/e*100:100)).toFixed(1)}%;background:${t}"></i></span>`,y={fame:"名声ポイント：目標の達成・撃沈・撃墜でたまる。艦の改装・基礎訓練・艦長に使う",fx:"経験：戦いと役の働きでたまる。艦の研究と乗員の技に使う",adm:"司令官の階級：戦史と「終わらない海」の戦いで上がる。味方の艦が強くなる"};function B(n,e,t,s,l,r,o){return`<div class="gnC" style="--c:${n}" title="${h(o||"")}">${e}<div class="gnM"><b>${t}</b>${r||""}</div><div class="gnV"><em data-to="${s}">＋${m(s)}</em><small>${l}</small></div></div>`}function z(){const n=S.over,e=n.fame,t=n.xp,s=n.skx,l=n.admG,r=w(),o=[];if(e){const c=(e.parts||[]).concat(n.fameB||[]),i=(e.pts||0)+(n.fameB||[]).reduce((d,a)=>d+a[1],0);o.push(B(g.fame,v("g_fame",g.fame),"名声",i,m(r.f.pts),"",y.fame))}if(t||s){const c=(t&&t.n||0)+(s&&s.n||0),i=t&&t.own?M(t.cls).sort((a,f)=>a.cost-f.cost)[0]:null,d=y.fx+`
+戦い ＋`+m(t?t.n:0)+"・役の働き ＋"+m(s?s.n:0);o.push(B(g.fx,v("g_fx",g.fx),"経験",c,m(r.xp),i?`<span class="gnR1" data-tip="次に研究できる艦と、そこまでの経験">${b("g_res")}<span class="gnSn">${h(i.n)}</span>${R(i.have,i.cost,i.ok?"#7fe09a":g.fx)}<span class="gnR2">${i.ok?'<b class="gnOk">✓</b>':m(i.have)+"/"+m(i.cost)}</span></span>`:"",d))}if(l&&l.g){const c=DATA.admiral.ranks,i=r.a,d=c[i.i+1];o.push(B(g.adm,v("adm",g.adm),h(i.r.n)+(l.i1>l.i0?'<span class="gnUp">昇進！</span>':""),l.g,"",d?`<span class="gnR1"><span class="gnSn">${h(d.n)}</span>${R(i.xp-i.r.xp,d.xp-i.r.xp,g.adm)}</span>`:"",y.adm))}return o.join("")}function N(n){const e=[...n.querySelectorAll("[data-to]")],t=performance.now(),s=900,l=r=>{const o=Math.min(1,(r-t)/s),c=1-Math.pow(1-o,3);for(const i of e){const d=+i.dataset.to;i.textContent="＋"+m(d*c)}o<1&&n.isConnected&&requestAnimationFrame(l)};if(e.some(r=>+r.dataset.to>0)){for(const r of e)r.textContent="＋0";requestAnimationFrame(l)}}const _={ovFame:["g_train","鍛える"],ovSkill:["g_train","鍛える"],ovYard:["g_res","研究"],ovLine:["g_medal","勲章"]};function A(n,e){const t=_[n.id];t&&(n.dataset.gn||(n.dataset.gn=1,n.title=n.textContent),n.innerHTML=`${b(t[0])}<span>${t[1]}</span>${e?'<i class="gnDot">!</i>':""}`,n.classList.add("gnBtn"),n.classList.toggle("gnGlow",!!e))}function D(){const n=S&&S.over,e=x("overIn"),t=e&&e.querySelector(".res");if(!n||!t||!S.ms||S.ms.calm||growOff()||!n.fame&&!n.xp&&!n.skx)return;const s=x("gnR");s&&s.remove();const l=[...t.children].reverse().find(a=>a.querySelector&&a.querySelector('button[onclick^="reset"]'));let r=t.querySelector(".gnL");if(!r){r=document.createElement("div"),r.className="gnL";for(const f of[...t.children])f===l||f.tagName==="H2"||r.appendChild(f);const a=t.querySelector("h2");a&&a.nextSibling?t.insertBefore(r,a.nextSibling):t.prepend(r)}const o=document.createElement("div");o.id="gnR",o.className="gnR",o.innerHTML=`<div class="gnH"><b>得たもの</b><button class="gnQ" id="gnQ" title="経験と名声">${b("g_help")}</button></div>${z()}<div class="gnBt" id="gnBt"></div>`,r.after(o);const c=w(),i=o.querySelector("#gnBt"),d=$().some(a=>c.rOk[a])||c.baseOk;for(const a of["ovFame","ovSkill","ovYard","ovLine"]){const f=x(a);!f||o.contains(f)||(i.appendChild(f),A(f,a==="ovYard"?c.res.length||c.modOk:a==="ovLine"?!1:d))}for(const a of r.querySelectorAll(".fame,.skx"))a.id!=="ovCh"&&(a.style.display="none");for(const a of r.querySelectorAll("div"))!a.children.length&&!a.textContent.trim()&&a.style.textAlign==="center"&&(a.style.display="none");e.classList.add("gnw"),x("gnQ").onclick=()=>C(),N(o)}{const n=showOver;showOver=function(){const e=n.apply(this,arguments);try{D()}catch(t){console.warn(t)}return e}}function T(){const n=w(),e=(t,s,l,r,o)=>`<span class="gnIt" style="--c:${t}" title="${h(o)}">${v(s,t)}<b>${l}</b>${r?'<i class="gnDot">!</i>':""}</span>`;return`${e(g.fame,"g_fame",m(n.f.pts),n.modOk||n.baseOk,y.fame)}
+   ${e(g.fx,"g_fx",m(n.xp),n.res.length||$().some(t=>n.rOk[t]),y.fx)}
+   ${n.a?e(g.adm,"adm",h(n.a.r.n),!1,y.adm):""}<span class="gnMore">${b("g_help")}</span>`}function I(){const n=x("title");if(!n||n.style.display==="none")return;let e=x("gnBar");e||(e=document.createElement("button"),e.id="gnBar",e.type="button",e.title="経験と名声",e.onclick=()=>C(),n.appendChild(e));try{e.innerHTML=T()}catch(t){console.warn(t)}}window.gnBar=I;{const n=showMenu;showMenu=function(e){const t=n.apply(this,arguments);try{I()}catch(s){console.warn(s)}return t}}function C(){let n=x("gnHelp");n||(n=document.createElement("div"),n.id="gnHelp",document.body.appendChild(n));const e=w(),t=DES.yard||{},s=typeof scr<"u"&&scr==="battle"&&x("over")&&x("over").style.display!=="none",l=(o,c,i)=>s?"":`<button data-gh="${o}" title="${i}">${b(c)}<span>${i}</span></button>`,r=(o,c,i,d,a,f,O)=>`<div class="ghR" style="--c:${o}">${v(c,o)}<div class="ghN"><b>${i}</b><em>${d}</em></div><div class="ghT"><span><u>＋</u>${a}</span><span><u>→</u>${f}</span></div><div class="ghBt">${O||""}</div></div>`;n.innerHTML=`<div class="ghW"><h2>経験と名声</h2>
+    ${r(g.fame,"g_fame","名声",m(e.f.pts),"目標の達成・撃沈・撃墜","艦の改装・基礎訓練・艦長",l("yard","g_mod","改装")+l("skill","g_train","訓練"))}
+    ${r(g.fx,"g_fx","経験",m(e.xp),"戦い・役の働き（担当は×2）","艦の研究・乗員の技",l("yard","g_res","研究")+l("skill","g_train","鍛える"))}
+    ${e.a?r(g.adm,"adm","司令官の階級",h(e.a.r.n),"戦史と「終わらない海」の戦い","味方の艦が強くなる",l("skill","adm","階級")):""}
+    <div class="ghF"><button id="ghClose" class="ukB ukBack">閉じる ${typeof ukKey=="function"?ukKey("Esc"):""}</button></div></div>`,n.querySelectorAll("[data-gh]").forEach(o=>o.onclick=()=>{n.style.display="none";const c=o.dataset.gh,i=()=>showMenu();c==="yard"&&typeof showYard=="function"?showYard(null,i):c==="skill"&&typeof showSkill=="function"&&showSkill(i)}),x("ghClose").onclick=()=>{n.style.display="none"},n.onclick=o=>{o.target===n&&(n.style.display="none")},n.style.display="flex"}window.gnHelp=C;{const n=document.createElement("style");n.textContent=`
+#overIn.gnw{max-width:1240px}
+#overIn.gnw .res{display:grid;grid-template-columns:minmax(500px,560px) 440px;column-gap:22px;align-items:start}
+#overIn.gnw .res>h2,#overIn.gnw .res>div:last-child{grid-column:1/-1}
+#overIn.gnw .res>div:last-child{margin-top:10px}
+#overIn.gnw .gnL .tiles{margin-bottom:6px}
+.gnR{display:flex;flex-direction:column;gap:7px;line-height:1.35}
+.gnH{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #3a5168;padding-bottom:4px}
+.gnH b{font-size:17px;letter-spacing:.14em;color:#f4e6c8}
+.gnQ,.gnMore{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border-radius:50%;border:1px solid #47637e;background:rgba(255,255,255,.06);cursor:pointer}
+.gnQ .gnSv,.gnMore .gnSv{width:18px;height:18px;fill:#cfe3f5}
+.gnC{display:flex;align-items:center;gap:10px;padding:7px 10px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-left:4px solid var(--c);border-radius:6px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 14%,transparent),rgba(0,0,0,.25))}
+.gnI{flex:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--c);box-shadow:0 0 10px color-mix(in srgb,var(--c) 50%,transparent)}
+.gnSv{width:24px;height:24px;fill:currentColor;flex:none}
+.gnI .gnSv{fill:#0b1520}
+.gnM{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.gnM>b{font-size:16px;color:var(--c)}
+.gnV{flex:none;text-align:right;display:flex;flex-direction:column;min-width:80px}
+.gnV em{font-style:normal;font-size:28px;font-weight:700;color:var(--c);line-height:1.05;font-variant-numeric:tabular-nums}
+.gnV small{font-size:13px;color:#cfe3f5}
+.gnR1{display:flex;align-items:center;gap:6px;font-size:12px;color:#cfe3f5}
+.gnR1 .gnSv{width:16px;height:16px;fill:#cfe3f5}
+.gnSn{white-space:nowrap;max-width:130px;overflow:hidden;text-overflow:ellipsis}
+.gnR2{white-space:nowrap;min-width:60px;text-align:right}
+.gnB{flex:1;height:9px;min-width:50px;background:#050c13;border:1px solid #2b4157;border-radius:5px;overflow:hidden}
+.gnB i{display:block;height:100%}
+.gnOk{color:#7fe09a;font-weight:700;font-size:15px}
+.gnUp{margin-left:8px;font-size:12px;color:#0b1520;background:#d0b3ff;border-radius:3px;padding:0 6px}
+.gnRs{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.gnRo{position:relative;display:flex;flex-direction:column;align-items:center;padding:4px 2px;border:1px solid #2f465c;border-radius:6px;background:rgba(0,0,0,.28);line-height:1.15}
+.gnRo.me{border:2px solid var(--rc);box-shadow:inset 0 0 10px color-mix(in srgb,var(--rc) 40%,transparent)}
+.gnRi .gnSv{width:22px;height:22px;fill:var(--rc)}
+.gnRo em{font-style:normal;font-size:20px;font-weight:700;color:#e8f4ff;font-variant-numeric:tabular-nums}
+.gnRo small{font-size:11px;color:#9fb6cc}
+.gnDot{position:absolute;top:-6px;right:-6px;width:17px;height:17px;border-radius:50%;background:#7fe09a;color:#0b1520;font-style:normal;font-weight:700;font-size:12px;line-height:17px;text-align:center;box-shadow:0 0 6px rgba(127,224,154,.8)}
+.gnBt{display:flex;gap:8px;justify-content:center;margin-top:2px}
+.gnBt .gnBtn{position:relative;display:inline-flex;align-items:center;gap:6px;margin:0;padding:6px 14px}
+.gnBtn .gnSv{width:20px;height:20px;fill:currentColor}
+.gnGlow{box-shadow:0 0 0 2px #7fe09a,0 0 12px rgba(127,224,154,.6)!important}
+#gnBar{position:absolute;top:10px;left:120px;z-index:3;display:flex;align-items:center;gap:4px;font:inherit;padding:4px 6px;border:1px solid rgba(201,162,74,.55);border-radius:26px;background:rgba(6,14,22,.78);cursor:pointer;color:#e8eef5;white-space:nowrap}
+#gnBar:hover{border-color:#ffd27a}
+.gnIt{position:relative;display:flex;align-items:center;gap:6px;padding:0 10px 0 2px}
+.gnIt .gnI{width:28px;height:28px}
+.gnIt .gnI .gnSv{width:18px;height:18px}
+.gnIt b{font-size:16px;color:var(--c);font-variant-numeric:tabular-nums}
+.gnIt .gnDot{top:-5px;left:20px;right:auto;width:14px;height:14px;line-height:14px;font-size:10px}
+#gnHelp{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.72)}
+.ghW{width:820px;max-width:calc(96vw/var(--fz,1));background:linear-gradient(180deg,#12253a,#0b1726);border:1px solid var(--acc,#c9a24a);border-radius:8px;padding:16px 22px;color:#e8eef5;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.ghW h2{margin:0 0 8px;text-align:center;letter-spacing:.14em;color:#f4e6c8}
+.ghR{display:grid;grid-template-columns:44px 170px 1fr auto;gap:12px;align-items:center;padding:8px 10px;margin:6px 0;border-left:4px solid var(--c);border-radius:6px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 12%,transparent),rgba(0,0,0,.2))}
+.ghN b{display:block;font-size:17px;color:var(--c)}
+.ghN em{font-style:normal;font-size:15px;color:#e8f4ff}
+.ghRs{display:flex;gap:8px;font-size:13px}.ghRs .gnSv{width:15px;height:15px;fill:currentColor;vertical-align:-2px;margin-right:2px}
+.ghT{display:flex;flex-direction:column;gap:3px;font-size:14px;color:#dbe6f0}
+.ghT u{text-decoration:none;display:inline-block;width:20px;text-align:center;font-weight:700;color:#0b1520;background:var(--c);border-radius:3px;margin-right:8px}
+.ghBt{display:flex;gap:6px}
+.ghBt button{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:13px;padding:5px 10px;border-radius:4px;border:1px solid #47637e;background:#1a3047;color:#e8eef5;cursor:pointer}
+.ghBt .gnSv{width:18px;height:18px;fill:currentColor}
+.ghF{text-align:center;margin-top:16px}
+`,document.head.appendChild(n)}})();try{window.gnBar&&gnBar()}catch{}document.addEventListener("DOMContentLoaded",()=>setTimeout(()=>{try{window.gnBar&&gnBar()}catch{}},0));
