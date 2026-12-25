@@ -84,6 +84,7 @@
  "src/mapbattle.js",
  "src/helmfx.js",
  "src/topship.js",
+ "src/seasurf.js",
  "src/gunfx.js",
  "src/boomv.js",
  "src/hitv.js",
