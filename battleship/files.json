@@ -95,6 +95,7 @@
  "src/shipperf.js",
  "src/yard.js",
  "src/navy_look.js",
+ "src/faces.js",
  "src/crewparts.js",
  "src/crewcyc.js",
  "src/navy.js",
