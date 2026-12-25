@@ -31,6 +31,11 @@
       "name": "traildriver",
       "repo": "shakai-kyozai/TrailDriver",
       "include": ["index.html", "data/", "src/", "lib/"]
+    },
+    {
+      "name": "fishing-trail",
+      "repo": "shakai-kyozai/Fishing-Trail",
+      "include": ["index.html"]
     }
   ]
 }
