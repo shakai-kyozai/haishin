@@ -171,6 +171,7 @@
  "src/seabattle.js",
  "src/lowfire.js",
  "src/mgfx.js",
+ "src/deckmg.js",
  "src/seafoe.js",
  "src/raidview.js",
  "src/beachview.js",
