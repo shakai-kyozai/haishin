@@ -157,6 +157,7 @@
  "src/sealcd.js",
  "src/handgear.js",
  "src/drawguard.js",
+ "src/ctxlost.js",
  "data/STORYEND.js",
  "src/shiplog.js",
  "src/storyend.js",
