@@ -177,6 +177,7 @@
  "src/lowfire.js",
  "src/mgfx.js",
  "src/deckmg.js",
+ "src/deckcas.js",
  "src/seafoe.js",
  "src/seagfui.js",
  "src/raidview.js",
