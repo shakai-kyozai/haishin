@@ -191,6 +191,7 @@
  "src/searefit.js",
  "src/searefui.js",
  "src/seachart.js",
+ "src/seaduty.js",
  "src/seanet.js",
  "src/mshint.js",
  "data/HUBART.js",
