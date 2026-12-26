@@ -179,6 +179,8 @@
  "src/raidview.js",
  "src/beachview.js",
  "src/beachfar.js",
+ "src/searefit.js",
+ "src/searefui.js",
  "src/seachart.js",
  "src/seanet.js",
  "src/mshint.js",
