@@ -83,6 +83,7 @@
  "src/mech.js",
  "src/torpview.js",
  "src/gunel.js",
+ "src/mapcam.js",
  "src/mapbattle.js",
  "src/helmfx.js",
  "src/topship.js",
