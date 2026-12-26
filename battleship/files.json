@@ -144,6 +144,7 @@
  "src/engroom.js",
  "src/walkview.js",
  "src/flatart.js",
+ "src/berthart.js",
  "src/halfmod.js",
  "src/flatfire.js",
  "src/flatwater.js",
