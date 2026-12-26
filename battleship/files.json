@@ -151,6 +151,7 @@
  "src/seats.js",
  "src/engwide.js",
  "src/engplay.js",
+  "src/rankmark.js",
  "src/art3d.js",
  "src/gfxset.js",
  "src/flow.js",
