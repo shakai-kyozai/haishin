@@ -178,6 +178,7 @@
  "src/mgfx.js",
  "src/deckmg.js",
  "src/deckcas.js",
+ "src/mateart.js",
  "src/seafoe.js",
  "src/seagfui.js",
  "src/raidview.js",
