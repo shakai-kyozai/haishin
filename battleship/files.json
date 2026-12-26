@@ -6,6 +6,7 @@
  "src/seagf.js",
  "src/raidsim.js",
  "src/beachsim.js",
+ "src/seaform.js",
  "data/ENDLESS.js",
  "src/endcalc.js",
  "data/STEPART.js",
