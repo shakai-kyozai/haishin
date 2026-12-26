@@ -163,6 +163,7 @@
  "src/workfx.js",
  "src/sealcd.js",
  "src/handgear.js",
+ "src/halfpick.js",
  "src/drawguard.js",
  "src/ctxlost.js",
  "data/STORYEND.js",
