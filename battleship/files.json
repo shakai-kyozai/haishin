@@ -99,6 +99,7 @@
  "src/navy_look.js",
  "src/workwear.js",
  "src/faces.js",
+ "src/mood.js",
  "src/crewparts.js",
  "src/crewcyc.js",
  "src/navy.js",
