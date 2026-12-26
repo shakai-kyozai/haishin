@@ -61,7 +61,7 @@
  "src/glsoft.js",
  "src/dockui.js",
  "src/game.js",
- "src/uitip.js",
+ "src/natflag.js", "src/uitip.js",
  "src/uikit.js",
  "src/adjui.js",
  "src/steameng.js",
