@@ -172,6 +172,7 @@
  "src/simple.js",
  "src/mechfix.js",
  "src/world.js",
+ "src/mechzone.js",
  "src/drawguard.js",
  "src/ctxlost.js",
  "data/STORYEND.js",
