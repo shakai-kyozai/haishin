@@ -3,15 +3,15 @@ body.tui{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;ov
 #tuL,#tuR{position:fixed;top:0;bottom:0;z-index:15;display:flex;flex-direction:column;gap:6px;padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-sizing:border-box;background:#10201c;font-family:'BIZ UDPGothic','BIZ UDPゴシック',sans-serif;touch-action:none}
 #tuL{left:0;width:${TRAIL.l}px;border-right:1px solid rgba(201,154,60,.55);padding-left:calc(4px + env(safe-area-inset-left))}
 #tuR{right:0;width:${TRAIL.r}px;border-left:1px solid rgba(201,154,60,.55);padding-right:calc(4px + env(safe-area-inset-right));justify-content:space-between}
-#tuR .tg{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(44px,58px);gap:6px;min-height:0;align-content:start}#tuR .tg.lo{align-content:end;grid-auto-rows:minmax(50px,76px)}#tuR .w2{grid-column:1/3}#tuR .lo .tuB{max-height:none}
+#tuR .tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(44px,58px);gap:6px;min-height:0;align-content:start}#tuR .tg.lo{align-content:end;grid-auto-rows:minmax(50px,76px)}#tuR .w2{grid-column:1/3}#tuR .lo .tuB{max-height:none}
 .tuB{flex:1 1 0;min-height:44px;max-height:64px;border-radius:9px;border:1.5px solid rgba(243,236,216,.34);background:#2b493f;box-shadow:0 2px 0 rgba(0,0,0,.45);color:#fff8e6;font:inherit;font-weight:700;font-size:14px;line-height:1.15;padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tuB small{font-size:11px;font-weight:700;color:#cfd9cc}.tuB .big{font-size:24px;line-height:1.05}
 .tuB.on{background:#ffd45c;color:#241c0c;border-color:#fff2c0}.tuB.on small{color:#3a2f12}.tuB.dn small,.tuB.dn svg{color:#06210f}
-.tuB.dn,.tuB[data-prs]{background:#4fd685;color:#06210f;border-color:#eafff1;box-shadow:none;transform:translateY(1px) scale(.97)}
+.tuB.dn,.tuB[data-prs]{background:#4fd685;color:#06210f;border-color:#eafff1;box-shadow:none;opacity:1;transform:translateY(1px) scale(.97)}
 .tuB.fire{background:#c23b28;border-color:#ffb7a8;font-size:19px}.tuB.fire.dn{background:#4fd685;border-color:#eafff1;color:#06210f}
 .tuB.au{background:#1d5a3a;border-color:#8be08f}.tuB.off{opacity:.38}
 .tuB .ad{font-size:11px;font-weight:700;color:#8be08f}.tuB .uic{width:20px;height:20px}.tuB.on .ad{color:#1b5a30}
-#tuR .gap{grid-column:1/3;height:14px}html.en #tuL .tuB{font-size:12.5px;line-height:1.05}html.en #tuL .tuB .uic{width:17px;height:17px}/* 英語の「Damage control」は2行になる */
+#tuR .gap{grid-column:1/3;height:14px}html.en #tuL .tuB{font-size:12.5px;line-height:1.05}html.en #tuR .tg .tuB:not(.w2){font-size:12.2px;line-height:1.05;letter-spacing:-.2px}html.en #tuL .tuB .uic{width:17px;height:17px}/* 英語の「Damage control」は2行になる */
 body.tuOv #tuL,body.tuOv #tuR{display:none}/* 結果の画面は窓いっぱいに出るので、左右のレールをどける */
 #tuSup{position:fixed;inset:0;z-index:99980;display:none;align-items:center;justify-content:center;background:rgba(3,8,14,.55);font-family:'BIZ UDPGothic','BIZ UDPゴシック',sans-serif;color:#e8eef4}
 #tuSup .in{background:#13241f;border:2px solid #c99a3c;border-radius:10px;padding:12px 16px;text-align:center;font-size:16px}
