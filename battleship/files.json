@@ -96,6 +96,7 @@
  "src/firevid.js",
  "src/wfx.js",
  "src/bowfx.js",
+ "src/tilt3d.js",
  "src/wakefx.js",
  "src/shipperf.js",
  "src/yard.js",
