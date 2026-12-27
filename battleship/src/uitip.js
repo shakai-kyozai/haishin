@@ -1,11 +1,11 @@
 typeof SKICON<"u"&&Object.assign(SKICON.i,{u_back:'<path d="M210 92 56 234l154 142v-86c112 0 190 36 246 136-8-148-102-248-246-252z"/>',u_move:'<path d="M256 30l74 84h-50v118h118v-50l84 74-84 74v-50H280v118h50l-74 84-74-84h50V280H114v50l-84-74 84-74v50h118V114h-50z"/>',u_drop:'<path d="M256 26c-16 64-138 180-138 300 0 88 60 160 138 160s138-72 138-160c0-120-122-236-138-300z"/>',u_flame:'<path d="M270 20c22 78-24 122-70 172-46 50-88 98-88 164 0 82 64 132 146 132s146-52 146-134c0-64-32-106-62-146-6 38-22 60-46 74 8-92 2-192-26-262z"/>'});function uiIc(t,e,s){const a=typeof SKICON<"u"&&SKICON.i[t];return a?`<svg class="${e||"uic"}" viewBox="0 0 ${SKICON.vb} ${SKICON.vb}" aria-hidden="true"${s?` style="color:${s}"`:""}>${a}</svg>`:""}const UITIP={hold:450,show:2600,delay:350,mouse:5e3,per:45};function uiTr(t){if(typeof trT!="function")return t;let e=trT(t);const s=/[ぁ-んァ-ヶ一-龥]/;if(!s.test(e))return e;for(const a of["：","　"]){const i=t.indexOf(a);if(i>0){const r=a==="　"?uiTr(t.slice(0,i)):trT(t.slice(0,i+1)),n=uiTr(t.slice(i+1));if(!s.test(r+n))return r+(a==="　"?" ":"")+n}}return e}(function(){const t=document.createElement("style");t.textContent=`
 .uic{width:1.15em;height:1.15em;fill:currentColor;vertical-align:-.2em;flex:none}
-#uiTip{position:fixed;z-index:9999;max-width:320px;padding:7px 10px;border-radius:6px;background:rgba(8,16,26,.97);border:1px solid #6a8aa8;color:#e8eef4;font-size:13px;line-height:1.5;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.5);display:none;white-space:pre-line}
+#uiTip{position:fixed;z-index:9999;max-width:320px;padding:7px 10px;border-radius:6px;background:rgba(14,23,20,.97);border:1px solid #a6915e;color:#f1f2ea;font-size:13px;line-height:1.5;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.5);display:none;white-space:pre-line}
 #uiTip.bt{max-width:240px;font-size:12px;padding:5px 8px;opacity:.94}
 [data-tip]{cursor:help}
 #mission .mc.ic b{display:flex;align-items:center;gap:10px;letter-spacing:.12em}#mission .mc.ic .msi{width:40px;height:40px;fill:#f3c86a;flex:none}
-#mission .mc.ic .s{color:#e8eef4;font-size:15px;font-weight:bold;margin:4px 0 6px}
-#mission .mc.ic .mrow{display:flex;align-items:center;gap:12px;color:#9fc3e6;font-size:14px;margin-bottom:6px}#mission .mc.ic .mrow .al{margin-left:auto;color:#7fd1ff;font-size:14px}
+#mission .mc.ic .s{color:#f1f2ea;font-size:15px;font-weight:bold;margin:4px 0 6px}
+#mission .mc.ic .mrow{display:flex;align-items:center;gap:12px;color:#d1d2b3;font-size:14px;margin-bottom:6px}#mission .mc.ic .mrow .al{margin-left:auto;color:#7fd1ff;font-size:14px}
 #mission .mc.ic .nvc{display:flex;align-items:center;gap:6px}
 #mission .sub0 .uic,#title .shic .uic{width:18px;height:18px}
 #title .op.ic{display:flex;align-items:center;gap:10px;font-size:16px}#title .op.ic .uic{width:26px;height:26px}

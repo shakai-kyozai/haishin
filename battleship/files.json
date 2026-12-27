@@ -208,5 +208,6 @@
  "data/HUBART.js",
  "src/hub.js",
  "src/shell.js",
+ "src/desk.js",
  "src/endcue.js"
 ]
