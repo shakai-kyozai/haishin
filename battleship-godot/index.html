@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1">
+<title>バトルシップコマンダー Godot 試作</title>
+<meta name="claude:search" content="巡洋艦の舵をとって5分30秒のあいだ生きのびる、海戦ゲームの試作（Godot で作った Web 版）です。遊ぶのは操艦だけで、機関・戦闘・整備は部下が自動で行います。1戦は、タイトルから結果の画面まであります。動きの重さ（1秒のコマ数・止まった回数・起動の秒数）を、結果の画面で見られます。">
+<style>
+html,body{margin:0;height:100%;background:#08121c;overflow:hidden;touch-action:none;font-family:"BIZ UDPGothic","BIZ UDPゴシック","Hiragino Sans","Noto Sans JP",sans-serif;color:#fff6d8}
+#canvas{display:block;outline:none;width:100%;height:100%}
+#load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#08121c;transition:opacity .4s}
+#load h1{font-size:28px;margin:0;font-weight:700}
+#load p{margin:0;color:#cfd9cc;font-size:16px;line-height:1.7;text-align:center;max-width:640px;padding:0 20px}
+#bar{width:min(420px,70vw);height:12px;border:1.5px solid #c99a3c;border-radius:7px;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:#ffcf55}
+#load.err p{color:#ffb3a6}
+</style>
+
+</head>
+<body>
+<canvas id="canvas" tabindex="0">このブラウザでは動かせません。</canvas>
+<div id="load"><h1>バトルシップコマンダー</h1><div id="bar"><i></i></div><p id="msg">読みこんでいます…</p></div>
+<script src="glue.js"></script>
+<script src="index.js"></script>
+<script>
+(function () {
+  'use strict';
+  var CFG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":25860304,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}, box = document.getElementById('load'), bar = document.querySelector('#bar i'), msg = document.getElementById('msg'), over = false;
+  var err = function (t) { if (over) return; box.className = 'err'; box.style.display = 'flex'; box.style.opacity = 1; msg.textContent = t; };
+  window.BSC_ready = function () { over = true; window.BSC_T1 = performance.now(); box.style.opacity = 0; setTimeout(function () { box.style.display = 'none'; }, 450); document.getElementById('canvas').focus(); };
+  addEventListener('keydown', function (e) { if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].indexOf(e.key) >= 0) e.preventDefault(); });
+  document.getElementById('canvas').addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  if (!document.createElement('canvas').getContext('webgl2')) { err('この端末では WebGL 2（3D の表示）が使えません。ブラウザの設定で「グラフィック アクセラレーション」を入にして、もう一度開いてください。'); return; }
+  var engine = new Engine(CFG), tot = 0;
+  var prog = function (c, t) { tot = Math.max(tot, t || 0); var k = t > 0 ? c / t : 0; bar.style.width = (k * 96).toFixed(1) + '%'; msg.textContent = '読みこんでいます… ' + (k * 100).toFixed(0) + '％（' + (c / 1048576).toFixed(1) + 'MB）'; if (k >= .999) msg.textContent = '準備をしています…'; };
+  window.BSC_ENGINE = engine;
+  (window.BSC_START ? window.BSC_START(engine, prog) : engine.startGame({ onProgress: prog })).then(function () { if (!over) msg.textContent = '計算を読みこんでいます…'; }, function (e) { err('読みこめませんでした：' + (e && e.message || e)); });
+})();
+</script>
+</body>
+</html>
+
