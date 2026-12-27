@@ -37,7 +37,7 @@ body.btl :is(#dstat,#dzoom){display:none}
 #dstat .wt{flex:0 0 184px}#dstat .wt b{font-size:16px}#dstat .bar{display:block;width:100%;height:9px;border-radius:2px;background:rgba(60,42,18,.18);box-shadow:0 0 0 1px rgba(60,42,18,.5);overflow:hidden}#dstat .bar u{display:block;height:100%}
 #dstat .g5{display:flex;gap:3px}#dstat .g5 u{width:14px;height:9px;border-radius:1px;background-color:rgba(60,42,18,.16)!important;box-shadow:0 0 0 1px rgba(60,42,18,.45);filter:brightness(.9) saturate(1.3)}#dstat .g5 u.l{box-shadow:0 0 0 1.5px #8a6420}
 #dstat .bal{position:relative;display:block;width:84px;height:9px;border-radius:5px;background:linear-gradient(90deg,transparent 48.5%,rgba(43,35,22,.75) 48.5% 51.5%,transparent 51.5%),rgba(60,42,18,.18);box-shadow:0 0 0 1px rgba(60,42,18,.5)}#dstat .bal u{position:absolute;top:-2px;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:var(--uk-ok);box-shadow:0 0 0 1.5px #faf6ea}
-@media (min-height:521px){html.en #dstat .ds{padding:0 5px}html.en #dstat .wt{flex-basis:168px}html.en #dstat .pf>span{font-size:11.5px;gap:3px}html.en #dstat .pf b{font-size:13px;margin-left:1px}}
+@media (min-height:521px){html.en #dstat .ds{padding:0 5px}html.en #dstat .wt{flex-basis:168px}#dstat .wt .uic{display:none}/* 5けたの数が2つ入る */html.en #dstat .pf>span{font-size:11.5px;gap:3px}html.en #dstat .pf b{font-size:13px;margin-left:1px}}
 #dstat .bad{background:rgba(168,50,31,.1)}#dstat .bad>span,#dstat .bad b,#dstat .bad em,#dstat .bad .uic{color:var(--uk-red)}#dstat .bad .bal u{background:var(--uk-red)}
 /* 図の大きさ */
 #dzoom{position:absolute;right:26px;top:489px;z-index:5;display:flex;gap:7px}#dzoom button{height:36px;min-width:42px;padding:0 10px;font-size:20px;line-height:1}#dzoom button:last-child{font-size:14px}
