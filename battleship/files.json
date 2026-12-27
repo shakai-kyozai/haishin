@@ -4,7 +4,6 @@
  "src/rules_sim.js",
  "src/seasim.js",
  "src/seagf.js",
- "src/bigfleet.js",
  "src/raidsim.js",
  "src/beachsim.js",
  "src/seaform.js",
