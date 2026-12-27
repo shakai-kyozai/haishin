@@ -168,6 +168,7 @@
  "src/halfpick.js",
  "src/phone.js",
  "src/simple.js",
+ "src/mechfix.js",
  "src/drawguard.js",
  "src/ctxlost.js",
  "data/STORYEND.js",
