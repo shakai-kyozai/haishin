@@ -64,6 +64,7 @@
  "src/game.js",
  "src/natflag.js", "src/uitip.js",
  "src/uikit.js",
+ "src/firstsea.js",
  "src/adjui.js",
  "src/steameng.js",
  "src/crewmo.js",
