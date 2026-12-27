@@ -21,6 +21,7 @@ body[data-role=gun] .stE{left:16px;top:170px;bottom:auto;width:540px}body[data-r
 .stE>.uic{position:absolute;left:28px;top:50%;width:72px;height:72px;margin-top:-36px;color:#ffe28a}.stE b{color:#ffe28a;font-size:16px}.stE .s{position:absolute;right:16px;top:12px;color:#cfd9cc;font-size:14px;font-weight:700}.stE .s em{margin:0 2px;color:#fff6d8;font-style:normal;font-size:18px;font-variant-numeric:tabular-nums}
 .stE p{margin:2px 0 10px;font-size:18px;line-height:1.5}.stE .o{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
 .stE .stO{min-height:56px;padding:6px 12px 6px 10px;column-gap:10px;border-color:rgba(243,236,216,.4);border-radius:8px;background:#2b493f;color:#fff6d8;font-size:16px;line-height:1.35}.stE .stO:hover,.stE .stO:focus-visible{background:#3d6758;border-color:#ffd45c}.stE .stO small{color:#cfd9cc;font-size:13.5px;line-height:1.4}.stE .stO small.df{color:#ffe28a}
+.stE.x3{width:690px;padding-left:16px}.stE.x3>.uic{display:none}.stE.x3 .o{grid-template-columns:repeat(3,1fr)}/* えらぶ札が3つ */
 .stE .tm{position:absolute;left:0;top:0;height:5px;border-radius:10px 0 0 0;background:#ffd45c}
 /* 知らせは、任務の帯にかぶらない所へ */
 body.con.sthud[data-role=helm]:not(.pcw) #toasts{top:calc(14px + var(--stH))!important}body.con.sthud[data-role=mech]:not(.pcw) #toasts{top:calc(14px + var(--stH))!important}
