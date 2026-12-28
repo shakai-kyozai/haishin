@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1">
+<title>バトルシップコマンダー</title>
+<meta name="claude:search" content="架空の国の軍艦1隻を、操艦・機関・戦闘・整備の4つの役を切りかえながら動かす海戦ゲーム（Godot で作った Web 版。日本語と英語）です。はじめての人の短い戦い「初陣」、目標と難しさをえらんで戦う1戦、腕試し、24隻ずつの艦隊決戦、行き先をえらびながら続けて戦う戦史、船の設計と研究、乗員を鍛えて名簿と勲章を集める所があります。動きの重さ（1秒のコマ数・止まった回数・起動の秒数）も見られます。">
+<style>
+html,body{margin:0;height:100%;background:#08121c;overflow:hidden;touch-action:none;font-family:"BIZ UDPGothic","BIZ UDPゴシック","Hiragino Sans","Noto Sans JP",sans-serif;color:#fff6d8}
+#canvas{display:block;outline:none;width:100%;height:100%}
+#load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#08121c;transition:opacity .4s}
+#load h1{font-size:28px;margin:0;font-weight:700}
+#load p{margin:0;color:#cfd9cc;font-size:16px;line-height:1.7;text-align:center;max-width:640px;padding:0 20px}
+#bar{width:min(420px,70vw);height:12px;border:1.5px solid #c99a3c;border-radius:7px;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:#ffcf55}
+#load.err p{color:#ffb3a6}
+</style>
+
+</head>
+<body>
+<canvas id="canvas" tabindex="0">このブラウザでは動かせません。</canvas>
+<div id="load"><h1>バトルシップコマンダー</h1><div id="bar"><i></i></div><p id="msg">読みこんでいます…</p></div>
+<script>
+window.BSC_SIZES = {"index.wasm.gz": 9519862, "index.pck": 10259368};
+window.BSC_START = function (engine, prog) {
+  var L = window.BSC_SIZES, got = {}, all = 0, web = window.fetch.bind(window), have = {}, n;      // BSC_SIZES＝{ファイルの名前: 大きさ}
+  for (n in L) { all += L[n]; got[n] = 0; }
+  function show() { var c = 0, k; for (k in got) c += Math.min(got[k], L[k]); prog(c, all); }
+  function read(name) {
+    got[name] = 0;
+    return web(name).then(function (r) {
+      if (!r.ok) throw new Error(name + ' ' + r.status);
+      var rd = r.body.getReader(), a = [];
+      return (function next() {
+        return rd.read().then(function (x) { if (x.done) return new Blob(a); a.push(x.value); got[name] += x.value.length; show(); return next(); });
+      })();
+    });
+  }
+  function load(name, k) {
+    return read(name).catch(function (e) {
+      if (k >= 7) throw e;
+      return new Promise(function (ok) { setTimeout(ok, 500 << Math.min(k, 4)); }).then(function () { return load(name, k + 1); });
+    });
+  }
+  function open(b) {      // gzip をもどす。とちゅうの配る側がもどしてくれていたら（はじめの2文字がちがう）、そのまま使う
+    return b.slice(0, 2).arrayBuffer().then(function (h) {
+      h = new Uint8Array(h);
+      return h[0] === 0x1f && h[1] === 0x8b ? new Response(b.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : b.arrayBuffer();
+    });
+  }
+  return Promise.all([load('index.wasm.gz', 0).then(open), load('index.pck', 0).then(function (b) { return b.arrayBuffer(); })]).then(function (r) {
+    have['index.wasm'] = r[0]; have['index.pck'] = r[1];
+    window.fetch = function (u, o) {      // エンジンが取りに来たら、手元の物をわたす
+      var b = typeof u === 'string' && have[u]; if (!b) return web(u, o);
+      delete have[u]; return Promise.resolve(new Response(b, { headers: { 'content-type': u === 'index.wasm' ? 'application/wasm' : 'application/octet-stream' } }));
+    };
+    return engine.startGame({});
+  });
+};
+</script>
+<script src="glue.js"></script>
+<script src="index.js"></script>
+<script>
+(function () {
+  'use strict';
+  var CFG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":10259368,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}, box = document.getElementById('load'), bar = document.querySelector('#bar i'), msg = document.getElementById('msg'), over = false;
+  var ja = /^ja/i.test(navigator.language || 'ja'), W = function (j, e) { return ja ? j : e; };      // 日本語でない端末は英語（i18n/lang.gd の始めのことばと同じ決め方）
+  if (!ja) { document.querySelector('#load h1').textContent = 'BATTLESHIP COMMANDER'; msg.textContent = 'Loading…'; }
+  var err = function (t) { if (over) return; box.className = 'err'; box.style.display = 'flex'; box.style.opacity = 1; msg.textContent = t; };
+  window.BSC_ready = function () { over = true; window.BSC_T1 = performance.now(); box.style.opacity = 0; setTimeout(function () { box.style.display = 'none'; }, 450); document.getElementById('canvas').focus(); };
+  addEventListener('keydown', function (e) { if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].indexOf(e.key) >= 0) e.preventDefault(); });
+  document.getElementById('canvas').addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  if (!document.createElement('canvas').getContext('webgl2')) { err(W('この端末では WebGL 2（3D の表示）が使えません。ブラウザの設定で「グラフィック アクセラレーション」を入にして、もう一度開いてください。', 'This device cannot use WebGL 2 (3D display). Turn on graphics acceleration in your browser settings and open this page again.')); return; }
+  var engine = new Engine(CFG), tot = 0;
+  var prog = function (c, t) { tot = Math.max(tot, t || 0); var k = t > 0 ? c / t : 0; bar.style.width = (k * 96).toFixed(1) + '%'; msg.textContent = W('読みこんでいます… ', 'Loading… ') + (k * 100).toFixed(0) + W('％（', '% (') + (c / 1048576).toFixed(1) + W('MB）', 'MB)'); if (k >= .999) msg.textContent = W('準備をしています…', 'Getting ready…'); };
+  window.BSC_ENGINE = engine;
+  (window.BSC_START ? window.BSC_START(engine, prog) : engine.startGame({ onProgress: prog })).then(function () { if (!over) msg.textContent = W('計算を読みこんでいます…', 'Loading the simulation…'); }, function (e) { err(W('読みこめませんでした：', 'Could not load: ') + (e && e.message || e)); });
+})();
+</script>
+</body>
+</html>
+
