@@ -12,7 +12,8 @@
 - 燃料管：Poppy Playtime 4 Gas Pipe / FuzerGamesTV / CC BY 4.0 / https://skfb.ly/puCWS
 - タラップの踊り場の模様：Seamless PBR Texture Metal 01 / -Arthur- / CC BY 4.0 / https://skfb.ly/o7CoP
 - 蒸気機関：Steam Engine Lowpoly / Kaan Kırcalı / CC BY 4.0 / https://skfb.ly/6RuTQ
-- 役の印などのアイコン：Game-icons.net / Lorc・Delapouite ほか / CC BY 3.0 / https://game-icons.net
+- 役の印などのアイコン・旗の狼：Game-icons.net / Lorc・Delapouite ほか / CC BY 3.0 / https://game-icons.net
+- 旗の龍：Noto Emoji / Google / SIL OFL 1.1 / https://github.com/googlefonts/noto-emoji
 - 爆発・炎・煙：Free VFX image sequences & flipbooks / Unity Technologies / CC0 / https://unity.com/blog
 - 効果の絵：Kenney Particle Pack / Kenney / CC0 / https://kenney.nl
 - 水兵・士官の動き：Mixamo / Adobe / Mixamo の利用条件 / https://mixamo.com
