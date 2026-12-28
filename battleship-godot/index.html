@@ -25,7 +25,7 @@ html,body{margin:0;height:100%;background:#08121c;overflow:hidden;touch-action:n
 <script>
 (function () {
   'use strict';
-  var CFG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":10928236,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}, box = document.getElementById('load'), bar = document.querySelector('#bar i'), msg = document.getElementById('msg'), over = false;
+  var CFG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":11366984,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}, box = document.getElementById('load'), bar = document.querySelector('#bar i'), msg = document.getElementById('msg'), over = false;
   var ja = /^ja/i.test(navigator.language || 'ja'), W = function (j, e) { return ja ? j : e; };      // 日本語でない端末は英語（i18n/lang.gd の始めのことばと同じ決め方）
   if (!ja) { document.querySelector('#load h1').textContent = 'BATTLESHIP COMMANDER'; msg.textContent = 'Loading…'; }
   var err = function (t) { if (over) return; box.className = 'err'; box.style.display = 'flex'; box.style.opacity = 1; msg.textContent = t; };
