@@ -22,7 +22,7 @@ html,body{margin:0;height:100%;background:#08121c;overflow:hidden;touch-action:n
 <div id="load"><h1>バトルシップコマンダー</h1><div id="bar"><i></i></div><p id="msg">読みこんでいます…</p></div>
 <script>
 window.BSC_SONG = 'webm';
-window.BSC_SIZES = {"index.wasm.gz": 9519862, "index.pck.gz": 11434832};
+window.BSC_SIZES = {"index.wasm.gz": 9519862, "index.pck.gz": 11721483};
 window.BSC_START = function (engine, prog) {
   var L = window.BSC_SIZES, got = {}, all = 0, web = window.fetch.bind(window), have = {}, n;      // BSC_SIZES＝{ファイルの名前: 大きさ}
   for (n in L) { all += L[n]; got[n] = 0; }
@@ -55,7 +55,8 @@ window.BSC_START = function (engine, prog) {
     have['index.wasm'] = r[0]; have['index.pck'] = r[1];
     window.fetch = function (u, o) {      // エンジンが取りに来たら、手元の物をわたす
       var b = typeof u === 'string' && have[u];
-      if (!b) return typeof u === 'string' && /\.ship$/.test(u) ? web(u, o).then(function (r) { return r.ok ? r.arrayBuffer().then(window.BSC_SHIP).then(function (a) { return new Response(a); }) : r; }) : web(u, o);
+      var k = !b && typeof u === 'string' && (/\.ship$/.test(u) ? window.BSC_SHIP : /\/crew\/\w+\.json$/.test(u) ? function (a) { return open(new Blob([a])); } : 0);      // 縮めて置いてある物（艦の模型・水兵の絵の表）は、もどしてわたす
+      if (!b) return k ? web(u, o).then(function (r) { return r.ok ? r.arrayBuffer().then(k).then(function (a) { return new Response(a); }) : r; }) : web(u, o);
       delete have[u]; return Promise.resolve(new Response(b, { headers: { 'content-type': u === 'index.wasm' ? 'application/wasm' : 'application/octet-stream' } }));
     };
     return engine.startGame({});
@@ -66,18 +67,46 @@ window.BSC_UNSHIP = function (buf) {
   if (new DataView(buf).getUint32(0) !== 0x4253485a) return Promise.resolve(buf);      // BSHZ でない物は、そのまま
   return new Response(new Blob([B.subarray(8 + n)]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer().then(function (e) {
     var E = new Uint8Array(e), H = JSON.parse(new TextDecoder().decode(B.subarray(8, 8 + n))), R = new Uint8Array(H.size), q = 0, p = 0, K = 131072, k = Math.ceil(R.length / K), Z, z, i, l;
-    function col(at, step, len, diff) {      // 16bit の列1つ：下の桁がならび、つぎに上の桁がならぶ。diff＝前の数との差
-      for (var j = 0, v = 0, a, o = at; j < len; j++, o += step) { a = E[q + j] | E[q + len + j] << 8; v = diff ? v + (a >> 1 ^ -(a & 1)) & 65535 : a; R[o] = v; R[o + 1] = v >> 8; }
+    function u16(j, len) { return E[q + j] | E[q + len + j] << 8; }      // 下の桁がならび、つぎに上の桁がならぶ
+    function col(at, step, len, diff) {      // 16bit の列1つ。diff＝前の数との差
+      for (var j = 0, v = 0, a, o = at; j < len; j++, o += step) { a = u16(j, len); v = diff ? v + (a >> 1 ^ -(a & 1)) & 65535 : a; R[o] = v; R[o + 1] = v >> 8; }
       q += len * 2;
     }
+    function put(o, v) { R[o] = v; R[o + 1] = v >> 8; }
+    function dir(o, w, x, y) { put(o + 6, w); put(p + v8 + (o - p >> 1), x); put(p + v8 + (o - p >> 1) + 2, y); }      // 頂点 o の向き（角度と、軸の8面体）
+    var v8 = 0;
     H.m.forEach(function (m) { m.s.forEach(function (s) {
-      var v = s.v, w = s.uv ? 8 : 4, c, j, a, x, top = 0;
-      for (c = 0; c < 4; c++) col(p + c * 2, 8, v, c < 3);
-      p += v * 8; col(p, 4, v); col(p + 2, 4, v); p += v * 4;
+      var v = s.v, w = s.uv ? 8 : 4, c, j, a, x, y, n, t, o, r = q, g, k = 0, X = 0, Y = 0, U = 0, top = 0, f;
+      v8 = v * 8;
+      q += v; for (j = 0; j < v; j++) if (!E[r + j]) k++;
+      for (j = 0, t = 0, o = p; j < v; j++, o += 8) {
+        if (E[r + j]) { x = o - E[r + j] * 8; X = R[x] | R[x + 1] << 8; Y = R[x + 2] | R[x + 3] << 8; U = R[x + 4] | R[x + 5] << 8; }
+        else {
+          a = u16(t, k); X = X + (a >> 1 ^ -(a & 1)) & 65535; q += k * 2; a = u16(t, k); Y = Y + (a >> 1 ^ -(a & 1)) & 65535; q += k * 2; a = u16(t, k); U = U + (a >> 1 ^ -(a & 1)) & 65535; q -= k * 4; t++;
+        }
+        put(o, X); put(o + 2, Y); put(o + 4, U);
+      }
+      q += k * 6; g = E[q++];
+      if (g === 1) {
+        for (j = 0, o = p; j < v; j++, o += 8) {
+          x = E[q + j] << 24 >> 24; y = E[q + v + j] << 24 >> 24; n = E[q + v * 2 + j] << 24 >> 24; a = E[q + v * 3 + j]; t = Math.sqrt(x * x + y * y + n * n); x /= t; y /= t; n /= t; t = Math.abs(x) + Math.abs(y);
+          if (t < 1e-9) { x = 0; y = -1; t = 1; }
+          dir(o, Math.floor((Math.acos(n) / Math.PI * .5 + .5) * 65535 + .5) + (a / 9 | 0) - 1, Math.floor((-y / t * .5 + .5) * 65535 + .5) + (a / 3 | 0) % 3 - 1, Math.floor((x / t * .5 + .5) * 65535 + .5) + a % 3 - 1);
+        }
+        q += v * 4;
+      } else if (g === 2) {
+        f = q + v * 2;
+        for (j = 0, o = p; j < v; j++, o += 8) {
+          a = E[f + v * 2 + j]; x = E[f + j] | E[f + v + j] << 8; t = Math.floor((1 - Math.abs(x / 65535 * 2 - 1)) * .5 * 65535 + 32768); c = a >> 1;
+          dir(o, u16(j, v), x, (a & 1 ? 65535 - t : t) + (c >> 1 ^ -(c & 1)));
+        }
+        q += v * 5;
+      } else { col(p + 6, 8, v); col(p + v8, 4, v); col(p + v8 + 2, 4, v); }
+      p += v * 12;
       for (c = 0; c < 4; c++, q += v) for (j = 0; j < v; j++) R[p + j * w + c] = E[q + j];
       if (s.uv) { col(p + 4, 8, v, 1); col(p + 6, 8, v, 1); }
       p += v * w;
-      for (j = 0; j < s.i; j++, p += 2) { a = E[q + j] | E[q + s.i + j] << 8; x = top - (a >> 1 ^ -(a & 1)) & 65535; if (x >= top) top = x + 1; R[p] = x; R[p + 1] = x >> 8; }
+      for (j = 0; j < s.i; j++, p += 2) { a = u16(j, s.i); x = top - (a >> 1 ^ -(a & 1)) & 65535; if (x >= top) top = x + 1; put(p, x); }
       q += s.i * 2;
     }); });
     if (p !== R.length || q !== E.length) throw new Error('ship');
@@ -107,7 +136,7 @@ window.BSC_UNSHIP = function (buf) {
 <script>
 (function () {
   'use strict';
-  var CFG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":13690300,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}, box = document.getElementById('load'), bar = document.querySelector('#bar i'), msg = document.getElementById('msg'), over = false;
+  var CFG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":14179820,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}, box = document.getElementById('load'), bar = document.querySelector('#bar i'), msg = document.getElementById('msg'), over = false;
   var ja = /^ja/i.test(navigator.language || 'ja'), W = function (j, e) { return ja ? j : e; };      // 日本語でない端末は英語（i18n/lang.gd の始めのことばと同じ決め方）
   if (!ja) { document.querySelector('#load h1').textContent = 'BATTLESHIP COMMANDER'; msg.textContent = 'Loading…'; }
   var err = function (t) { if (over) return; box.className = 'err'; box.style.display = 'flex'; box.style.opacity = 1; msg.textContent = t; };
