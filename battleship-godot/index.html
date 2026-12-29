@@ -20,12 +20,18 @@ html,body{margin:0;height:100%;background:#08121c;overflow:hidden;touch-action:n
 <body>
 <canvas id="canvas" tabindex="0">このブラウザでは動かせません。</canvas>
 <div id="load"><h1>バトルシップコマンダー</h1><div id="bar"><i></i></div><p id="msg">読みこんでいます…</p></div>
-<script src="glue.js"></script>
-<script src="index.js"></script>
+<script>
+// 版（公開のページだけ。tools/net_pub.py が、番号と、大きな4つのファイルの中身の印を書きこむ。ほかの形では空のまま＝何もしない）。くわしくは docs/net.md「入れかえたあと、すぐ新しい版で開く」
+window.BSC_V = 'a1e13ca1601df506886b629f4bfc211594a45e6d'; window.BSC_VF = {"index.wasm": "3f89e6c3", "index.pck": "c8c617b2"};
+// 読みこみなおしのキー（F5・Ctrl＋R・Ctrl＋Shift＋R・Chromebook の更新キー）は、ゲームにわたさない。わたすと、エンジンがどのキーも「使った」ことにして、ブラウザが読みこみなおさない
+addEventListener('keydown', function (e) { if (e.key === 'F5' || e.key === 'BrowserRefresh' || (e.ctrlKey || e.metaKey) && !e.altKey && e.code === 'KeyR') e.stopImmediatePropagation(); }, true);
+</script>
+<script src="glue.js?v=6dbb4918"></script>
+<script src="index.js?v=6f68d5a8"></script>
 <script>
 (function () {
   'use strict';
-  var CFG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":16970332,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}, box = document.getElementById('load'), bar = document.querySelector('#bar i'), msg = document.getElementById('msg'), over = false;
+  var CFG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":17195784,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}, box = document.getElementById('load'), bar = document.querySelector('#bar i'), msg = document.getElementById('msg'), over = false;
   var ja = /^ja/i.test(navigator.language || 'ja'), W = function (j, e) { return ja ? j : e; };      // 日本語でない端末は英語（i18n/lang.gd の始めのことばと同じ決め方）
   if (!ja) { document.querySelector('#load h1').textContent = 'BATTLESHIP COMMANDER'; msg.textContent = 'Loading…'; }
   var err = function (t) { if (over) return; box.className = 'err'; box.style.display = 'flex'; box.style.opacity = 1; msg.textContent = t; };
@@ -35,6 +41,17 @@ html,body{margin:0;height:100%;background:#08121c;overflow:hidden;touch-action:n
   if (!document.createElement('canvas').getContext('webgl2')) { err(W('この端末では WebGL 2（3D の表示）が使えません。ブラウザの設定で「グラフィック アクセラレーション」を入にして、もう一度開いてください。', 'This device cannot use WebGL 2 (3D display). Turn on graphics acceleration in your browser settings and open this page again.')); return; }
   var engine = new Engine(CFG), tot = 0;
   var prog = function (c, t) { tot = Math.max(tot, t || 0); var k = t > 0 ? c / t : 0; bar.style.width = (k * 96).toFixed(1) + '%'; msg.textContent = W('読みこんでいます… ', 'Loading… ') + (k * 100).toFixed(0) + W('％（', '% (') + (c / 1048576).toFixed(1) + W('MB）', 'MB)'); if (k >= .999) msg.textContent = W('準備をしています…', 'Getting ready…'); };
+  if (window.BSC_V) {
+    // 中身の印をつけた名前で取りに行く：中身が変われば別の名前になるので、ブラウザがしまっていた前の版は使われない。変わらない物は、しまってある物を使う
+    var F = window.fetch, VF = window.BSC_VF; window.fetch = function (u, o) { return F.call(window, typeof u === 'string' && VF[u] ? u + '?v=' + VF[u] : u, o); };
+    // このページ自身が前の版（ブラウザは10分しまっておく）なら、1回だけ、新しい物を取って開きなおす。もう遊びはじめていたら、何もしない
+    F.call(window, 'VERSION', { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (v) {
+      v = v.trim(); if (over || !/^[0-9a-f]{40}$/.test(v) || v === window.BSC_V) return;
+      try { if (sessionStorage.bsc_v === v) return; sessionStorage.bsc_v = v; } catch (e) { return; }
+      msg.textContent = W('新しい版を読みこみます…', 'Loading the new version…');
+      var go = function () { location.reload(); }; F.call(window, location.href.split('#')[0], { cache: 'reload' }).then(go, go);
+    }).catch(function () {});
+  }
   window.BSC_ENGINE = engine;
   (window.BSC_START ? window.BSC_START(engine, prog) : engine.startGame({ onProgress: prog })).then(function () { if (!over) msg.textContent = W('計算を読みこんでいます…', 'Loading the simulation…'); }, function (e) { err(W('読みこめませんでした：', 'Could not load: ') + (e && e.message || e)); });
 })();
