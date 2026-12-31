@@ -22,7 +22,7 @@ html,body{margin:0;height:100%;background:#08121c;overflow:hidden;touch-action:n
 <div id="load"><h1>バトルシップコマンダー</h1><div id="bar"><i></i></div><p id="msg">読みこんでいます…</p></div>
 <script>
 // 版（公開のページだけ。tools/net_pub.py が、番号と、大きな4つのファイルの中身の印を書きこむ。ほかの形では空のまま＝何もしない）。くわしくは docs/net.md「入れかえたあと、すぐ新しい版で開く」
-window.BSC_V = 'b7914a9b1eb27172c1d2938bedf02d64e2c6b05f'; window.BSC_VF = {"index.wasm": "3f89e6c3", "index.pck": "dd8495c3"};
+window.BSC_V = '2dc267b7def740405cfb7cd7bec7211950b55920'; window.BSC_VF = {"index.wasm": "3f89e6c3", "index.pck": "430bef8d"};
 // 読みこみなおしのキー（F5・Ctrl＋R・Ctrl＋Shift＋R・Chromebook の更新キー）は、ゲームにわたさない。わたすと、エンジンがどのキーも「使った」ことにして、ブラウザが読みこみなおさない
 addEventListener('keydown', function (e) { if (e.key === 'F5' || e.key === 'BrowserRefresh' || (e.ctrlKey || e.metaKey) && !e.altKey && e.code === 'KeyR') e.stopImmediatePropagation(); }, true);
 </script>
@@ -31,7 +31,7 @@ addEventListener('keydown', function (e) { if (e.key === 'F5' || e.key === 'Brow
 <script>
 (function () {
   'use strict';
-  var CFG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":17742240,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}, box = document.getElementById('load'), bar = document.querySelector('#bar i'), msg = document.getElementById('msg'), over = false;
+  var CFG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":17843860,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}, box = document.getElementById('load'), bar = document.querySelector('#bar i'), msg = document.getElementById('msg'), over = false;
   var ja = /^ja/i.test(navigator.language || 'ja'), W = function (j, e) { return ja ? j : e; };      // 日本語でない端末は英語（i18n/lang.gd の始めのことばと同じ決め方）
   if (!ja) { document.querySelector('#load h1').textContent = 'BATTLESHIP COMMANDER'; msg.textContent = 'Loading…'; }
   var err = function (t) { if (over) return; box.className = 'err'; box.style.display = 'flex'; box.style.opacity = 1; msg.textContent = t; };
